@@ -10,19 +10,57 @@ export const colorGroups = [
 ]
 
 export const typeStyles = [
-  { token: 'website-heading-1', label: '功能页、方案页主标题', mobile: '36px / 44px', desktop: '48px / 58px', weight: 700 },
-  { token: 'website-heading-2', label: '区块标题', mobile: '28px / 36px', desktop: '40px / 48px', weight: 700 },
-  { token: 'website-heading-3', label: '卡片标题', mobile: '22px / 30px', desktop: '28px / 36px', weight: 700 },
-  { token: 'website-body', label: '正文与区块说明', mobile: '16px / 28px', desktop: '16px / 28px', weight: 400 },
-  { token: 'website-eyebrow', label: '眉题与标签', mobile: '14px', desktop: '14px', weight: 600 },
-  { token: 'home-v2-heading-1', label: '新版首页 Hero 专用', mobile: '42px，sm 起 64px', desktop: '84px / 1.05–1.1', weight: 800 }
+  {
+    token: 'home-v2-heading-1', sample: '首页', label: '新版首页首屏',
+    kind: 'hero', weight: 800,
+    mobile: { size: 42, height: '1.1', wideSize: 64, wideBreakpoint: 'sm' },
+    desktop: { size: 84, height: '1.1', heightRange: '1.05–1.1' }
+  },
+  {
+    token: 'website-heading-1', sample: '页面标题', label: '功能页与方案页主标题',
+    kind: 'heading', weight: 700,
+    mobile: { size: 36, height: '44px' }, desktop: { size: 48, height: '58px' }
+  },
+  {
+    token: 'website-heading-2', sample: '区块标题',
+    kind: 'heading', weight: 700,
+    mobile: { size: 28, height: '36px' }, desktop: { size: 40, height: '48px' }
+  },
+  {
+    token: 'website-heading-3', sample: '卡片标题',
+    kind: 'heading', weight: 700,
+    mobile: { size: 22, height: '30px' }, desktop: { size: 28, height: '36px' }
+  },
+  {
+    token: 'website-body', sample: '正文与区块说明',
+    kind: 'small', weight: 400,
+    mobile: { size: 16, height: '28px' }, desktop: { size: 16, height: '28px' }
+  },
+  {
+    token: 'website-eyebrow', sample: '眉题与标签',
+    kind: 'small', weight: 600,
+    mobile: { size: 14 }, desktop: { size: 14 }
+  }
 ]
 
-export const layoutMetrics = [
-  { label: '容器上限', value: '正文 1200px · Hero 工作台 1300px · 页脚 1500px · 首页品牌墙 1700px' },
-  { label: '左右安全边距', value: '手机 20–24px · 桌面 32–80px' },
-  { label: '区块上下留白', value: '手机 64–80px · 桌面 96–128px' },
-  { label: '圆角', value: '主按钮 12px · 反白 CTA 16px · 内容卡片 16–28px · 末段横幅 30px · 传统大卡 24–48px' }
+export const containerWidths = [
+  { label: '正文', width: 1200 },
+  { label: 'Hero 工作台', width: 1300 },
+  { label: '页脚', width: 1500 },
+  { label: '首页品牌墙', width: 1700 }
+]
+
+export const sectionSpacing = [
+  { id: 'desktop', label: '桌面', horizontal: '32–80px', vertical: '96–128px' },
+  { id: 'mobile', label: '手机', horizontal: '20–24px', vertical: '64–80px' }
+]
+
+export const cornerRadii = [
+  { label: '主按钮', radius: 12 },
+  { label: '反白 CTA', radius: 16 },
+  { label: '内容卡片', radius: 28, min: 16 },
+  { label: '末段横幅', radius: 30 },
+  { label: '传统大卡', radius: 48, min: 24 }
 ]
 
 export const componentGroups = [
