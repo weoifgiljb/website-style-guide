@@ -269,4 +269,18 @@ test('production build output dist/index.html exists, mounts #app, and uses rela
     assert.ok(fs.existsSync(assetDiskPath), `Referenced CSS asset missing on disk: ${assetDiskPath}`)
     assert.ok(fs.statSync(assetDiskPath).size > 0, `Referenced CSS asset is empty: ${assetDiskPath}`)
   }
+
+  const standardsDir = path.join(ROOT_DIR, 'dist', 'standards')
+  const standardsHtml = fs.readFileSync(path.join(standardsDir, 'index.html'), 'utf8')
+  assert.match(standardsHtml, /<title>[^<]*官网视觉规范/)
+  const standardsScripts = [...standardsHtml.matchAll(/<script[^>]+src=["']([^"']+)["']/g)]
+  assert.ok(standardsScripts.length > 0, 'Standards page must include its bundle')
+  const standardsAssets = [
+    ...standardsScripts.map((match) => match[1]),
+    ...[...standardsHtml.matchAll(/<link[^>]+href=["']([^"']+)["']/g)].map((match) => match[1])
+  ]
+  for (const asset of standardsAssets) {
+    assert.ok(asset.startsWith('../assets/'), `Expected a subpage-relative asset, got: ${asset}`)
+    assert.ok(fs.existsSync(path.resolve(standardsDir, asset)), `Missing subpage asset: ${asset}`)
+  }
 })

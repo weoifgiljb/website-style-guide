@@ -1,5 +1,5 @@
 <script setup>
-import { Monitor, Smartphone } from 'lucide-vue-next'
+import { BookOpen, Monitor, Smartphone } from 'lucide-vue-next'
 import { useCatalogStore } from '../../composables/useCatalogStore.js'
 
 const { speed, setSpeed, cardViewport, setCardViewport } = useCatalogStore()
@@ -22,6 +22,10 @@ const speedOptions = [
       </div>
 
       <div class="hero-controls">
+        <a class="standards-link" href="./standards/">
+          <BookOpen :size="15" aria-hidden="true" />
+          官网视觉规范
+        </a>
         <div class="segmented-group" role="group" aria-label="组件预览端切换">
           <button
             type="button"
@@ -102,6 +106,24 @@ const speedOptions = [
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.standards-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.standards-link:hover {
+  border-color: var(--primary);
 }
 
 .segmented-group {
