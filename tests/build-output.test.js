@@ -148,8 +148,9 @@ test('shell components enforce decluttered 2-col layout, dual-viewport switching
   assert.match(hero, /0\.5s/, 'HeroHeader must include 0.5s speed option')
   assert.match(hero, /1\.05s/, 'HeroHeader must include 1.05s speed option')
   assert.match(hero, /cardViewport/, 'HeroHeader must bind cardViewport')
-  assert.match(hero, /setCardViewport\(['"]desktop['"]\)/, 'HeroHeader must allow switching to Web desktop viewport')
-  assert.match(hero, /setCardViewport\(['"]mobile['"]\)/, 'HeroHeader must allow switching to mobile viewport')
+  assert.match(hero, /@update:model-value="setCardViewport"/, 'HeroHeader must update the catalog viewport from the control')
+  assert.match(hero, /id:\s*['"]desktop['"]/, 'HeroHeader must offer a desktop viewport')
+  assert.match(hero, /id:\s*['"]mobile['"]/, 'HeroHeader must offer a mobile viewport')
 
   const toolbar = fs.readFileSync(path.join(SHELL_DIR, 'FilterToolbar.vue'), 'utf8')
   assert.match(toolbar, /position:\s*sticky/, 'FilterToolbar must be sticky')

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { LayoutDashboard, Monitor, Smartphone } from 'lucide-vue-next'
+import GuideSegmentedControl from '../shell/GuideSegmentedControl.vue'
 
 const baselines = [
   {
@@ -19,31 +20,21 @@ const baselines = [
   }
 ]
 
+const displays = [
+  { id: 'desktop', label: '桌面', icon: Monitor },
+  { id: 'mobile', label: '手机', icon: Smartphone }
+]
 const activeId = ref('website')
-const mobile = ref(false)
+const display = ref('desktop')
+const mobile = computed(() => display.value === 'mobile')
 const active = computed(() => baselines.find((baseline) => baseline.id === activeId.value))
 </script>
 
 <template>
   <div class="preview">
     <div class="toolbar">
-      <div class="switch" role="group" aria-label="视觉体系">
-        <button
-          v-for="baseline in baselines"
-          :key="baseline.id"
-          type="button"
-          :aria-pressed="activeId === baseline.id"
-          @click="activeId = baseline.id"
-        >{{ baseline.label }}</button>
-      </div>
-      <div class="switch" role="group" aria-label="预览设备">
-        <button type="button" :aria-pressed="!mobile" @click="mobile = false">
-          <Monitor :size="15" aria-hidden="true" /> 桌面
-        </button>
-        <button type="button" :aria-pressed="mobile" @click="mobile = true">
-          <Smartphone :size="15" aria-hidden="true" /> 手机
-        </button>
-      </div>
+      <GuideSegmentedControl v-model="activeId" label="视觉体系" :options="baselines" />
+      <GuideSegmentedControl v-model="display" label="预览设备" :options="displays" />
     </div>
 
     <div class="stage">
@@ -95,35 +86,6 @@ const active = computed(() => baselines.find((baseline) => baseline.id === activ
   flex-wrap: wrap;
   padding: 12px 16px;
   background: var(--surface);
-}
-
-.switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  background: var(--surface-soft);
-  border-radius: 9px;
-  padding: 3px;
-}
-
-.switch button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  padding: 5px 10px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.switch [aria-pressed="true"] {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--primary-hover);
-  font-weight: 600;
 }
 
 .stage {

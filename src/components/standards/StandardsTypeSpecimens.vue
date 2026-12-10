@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { Monitor, Smartphone } from 'lucide-vue-next'
 import { typeStyles } from '../../data/websiteStandards.js'
+import GuideSegmentedControl from '../shell/GuideSegmentedControl.vue'
 
 const desktopMinWidth = 1024
 const displays = [
@@ -24,18 +25,7 @@ const specimens = computed(() => typeStyles.map((style) => ({ ...style, metrics:
           <li>每页一个 H1，其余用 H2–H4</li>
         </ul>
       </div>
-      <div class="view-buttons" role="group" aria-label="字号预览设备">
-        <button
-          v-for="option in displays"
-          :key="option.id"
-          type="button"
-          :aria-pressed="display === option.id"
-          @click="display = option.id"
-        >
-          <component :is="option.icon" :size="15" aria-hidden="true" />
-          {{ option.label }}
-        </button>
-      </div>
+      <GuideSegmentedControl v-model="display" label="字号预览设备" :options="displays" />
     </div>
 
     <ul class="specimens">
@@ -100,35 +90,6 @@ const specimens = computed(() => typeStyles.map((style) => ({ ...style, metrics:
   padding-inline-start: 10px;
 }
 
-.view-buttons {
-  display: inline-flex;
-  flex: none;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--surface-soft);
-}
-
-.view-buttons button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 32px;
-  padding-inline: 10px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.view-buttons [aria-pressed="true"] {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--primary-hover);
-  font-weight: 650;
-}
-
 .specimens {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -144,7 +105,7 @@ const specimens = computed(() => typeStyles.map((style) => ({ ...style, metrics:
   grid-column: span 2;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--surface-subtle);
+  background: var(--surface);
   padding: 10px 13px;
 }
 

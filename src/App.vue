@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
 import { CATEGORIES } from './data/index.js'
 import { useCatalogStore } from './composables/useCatalogStore.js'
+import GuideNav from './components/shell/GuideNav.vue'
 import HeroHeader from './components/shell/HeroHeader.vue'
 import FilterToolbar from './components/shell/FilterToolbar.vue'
 import PresetShowcaseStrip from './components/shell/PresetShowcaseStrip.vue'
@@ -51,6 +52,7 @@ function resetFilters() {
 
 <template>
   <div class="app-shell">
+    <GuideNav page="catalog" />
     <HeroHeader />
     <FilterToolbar />
 
@@ -105,7 +107,7 @@ function resetFilters() {
 
 <style scoped>
 .main {
-  padding: 28px 24px 64px;
+  padding: 28px var(--guide-gutter) 64px;
 }
 
 .category-section {
@@ -132,9 +134,8 @@ function resetFilters() {
 }
 
 .cat-title {
-  font-size: 17.5px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: var(--guide-section-title-size);
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -195,7 +196,7 @@ function resetFilters() {
 
 @media (max-width: 640px) {
   .main {
-    padding: 20px 16px 48px;
+    padding-block: 20px 48px;
   }
 
   .category-section {

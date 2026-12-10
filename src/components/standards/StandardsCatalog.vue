@@ -145,7 +145,7 @@ function showPreview(key) {
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--surface-subtle);
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 

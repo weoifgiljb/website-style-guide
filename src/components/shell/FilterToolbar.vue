@@ -83,17 +83,17 @@ const categoryCounts = computed(() => {
 <style scoped>
 .toolbar-wrap {
   position: sticky;
-  top: 0;
+  inset-block-start: var(--guide-nav-height);
   z-index: 30;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  padding: 0 24px;
+  padding-inline: var(--guide-gutter);
 }
 
 .toolbar {
-  max-width: 1260px;
+  max-width: var(--guide-content-width);
   margin: 0 auto;
   min-height: 52px;
   display: flex;
@@ -327,10 +327,6 @@ const categoryCounts = computed(() => {
 }
 
 @media (max-width: 640px) {
-  .toolbar-wrap {
-    padding: 0 16px;
-  }
-
   .toolbar-right {
     flex-wrap: wrap;
   }

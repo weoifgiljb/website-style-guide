@@ -25,6 +25,10 @@
   --shadow-hover: 0 16px 32px -10px rgba(37, 99, 235, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
   --dur: 0.28s;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --guide-gutter: clamp(16px, 3vw, 32px);
+  --guide-nav-height: 64px;
+  --guide-content-width: 1260px;
+  --guide-section-title-size: clamp(18px, 2.2vw, 24px);
 }
 
 *,
@@ -36,7 +40,13 @@
 }
 
 html {
-  scroll-padding-block-start: 68px;
+  scroll-padding-block-start: calc(var(--guide-nav-height) + 12px);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --guide-nav-height: 56px;
+  }
 }
 
 body {
@@ -66,7 +76,7 @@ textarea:focus-visible,
 }
 
 .container {
-  max-width: 1260px;
+  max-width: var(--guide-content-width);
   margin: 0 auto;
 }
 
