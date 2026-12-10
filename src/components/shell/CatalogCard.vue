@@ -192,7 +192,7 @@ function setLocalViewport(vp) {
 .card-code {
   display: inline-flex;
   align-items: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
@@ -232,7 +232,6 @@ function setLocalViewport(vp) {
 }
 
 .card-en {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11.5px;
 }
 

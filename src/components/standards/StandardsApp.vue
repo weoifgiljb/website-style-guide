@@ -3,7 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { ArrowUpRight, Component, Layers, Palette, Smartphone } from 'lucide-vue-next'
 import GuideIntro from '../shell/GuideIntro.vue'
 import GuideNav from '../shell/GuideNav.vue'
-import StandardsComponentRules from './StandardsComponentRules.vue'
+import StandardsComponentGallery from './StandardsComponentGallery.vue'
 import StandardsFoundations from './StandardsFoundations.vue'
 import StandardsPreview from './StandardsPreview.vue'
 
@@ -64,7 +64,7 @@ onUnmounted(() => {
     <GuideNav page="standards" />
     <GuideIntro
       title="官网视觉规范"
-      description="查阅视觉基线、尺寸和官网组件规则。"
+      description="官网实拍、基础样式和组件尺寸。"
     />
 
     <div class="container page">
@@ -94,8 +94,8 @@ onUnmounted(() => {
         </section>
 
         <section id="components" aria-labelledby="components-title" tabindex="-1">
-          <h2 id="components-title">公共组件规范</h2>
-          <StandardsComponentRules />
+          <h2 id="components-title">官网组件实拍</h2>
+          <StandardsComponentGallery />
         </section>
 
         <section id="mobile" aria-labelledby="mobile-title" tabindex="-1">
@@ -120,6 +120,10 @@ onUnmounted(() => {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
+}
+
+.standards :deep(code) {
+  font-family: inherit;
 }
 
 .page {

@@ -20,8 +20,8 @@ const specimens = computed(() => typeStyles.map((style) => ({ ...style, metrics:
       <div>
         <h3 id="type-specimens-title">字体和层级</h3>
         <ul class="type-rules" aria-label="字体与标题规则">
-          <li>拉丁文字 · Plus Jakarta Sans</li>
-          <li>中文 · 系统无衬线</li>
+          <li>中文站 · 系统无衬线</li>
+          <li>国际站 · Plus Jakarta Sans</li>
           <li>每页一个 H1，其余用 H2–H4</li>
         </ul>
       </div>

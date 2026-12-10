@@ -1,24 +1,29 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { LayoutDashboard, Monitor, Smartphone } from 'lucide-vue-next'
+import { ArrowUpRight, Monitor, Smartphone } from 'lucide-vue-next'
 import GuideSegmentedControl from '../shell/GuideSegmentedControl.vue'
+import { standardsPhoto } from '../../data/standardsPhotos.js'
 
 const baselines = [
   {
     id: 'website',
     label: 'Website 浅色',
-    use: '新版首页、新建功能页与解决方案页、公共组件默认态',
-    spec: '白底搭配 #F5F6F8 分组，标题 #111936，行动色 #1D4ED8，圆角 12–28px。',
+    use: '新版首页、新功能页和解决方案页',
     example: 'https://www.salesmartly.com/',
-    layoutCode: 'S-07'
+    layoutCode: 'S-07',
+    photo: 'home',
+    desktopHeight: 1050,
+    alt: 'SaleSmartly 新版浅色首页'
   },
   {
     id: 'legacy',
     label: 'Legacy 深色',
-    use: '历史功能详情页，以及沿用旧样式的机会卡和评价流',
-    spec: '首屏 #0D111A → #04050A，使用胶囊 CTA 与最大 48px 圆角的交替图文卡片。',
+    use: '既有深色功能详情页',
     example: 'https://www.salesmartly.com/features/omni-channel-chat/',
-    layoutCode: 'S-01'
+    layoutCode: 'S-01',
+    photo: 'legacy',
+    desktopHeight: 900,
+    alt: 'SaleSmartly 全渠道沟通深色首屏'
   }
 ]
 
@@ -27,9 +32,9 @@ const displays = [
   { id: 'mobile', label: '手机', icon: Smartphone }
 ]
 const activeId = ref('website')
-const display = ref('desktop')
-const mobile = computed(() => display.value === 'mobile')
+const display = ref(window.matchMedia('(max-width: 640px)').matches ? 'mobile' : 'desktop')
 const active = computed(() => baselines.find((baseline) => baseline.id === activeId.value))
+const photo = computed(() => standardsPhoto(active.value.photo + '-' + display.value))
 </script>
 
 <template>
@@ -39,38 +44,20 @@ const active = computed(() => baselines.find((baseline) => baseline.id === activ
       <GuideSegmentedControl v-model="display" label="预览设备" :options="displays" />
     </div>
 
-    <div class="stage">
-      <div class="sample" :class="[active.id, { 'is-mobile': mobile }]">
-        <div class="sample-copy">
-          <span class="eyebrow">全渠道客服</span>
-          <p class="sample-title">让每一次对话<br />都能及时响应</p>
-          <p class="sample-desc">在一个工作台处理来自社媒与独立站的消息。</p>
-          <div class="sample-actions">
-            <span>开启免费试用</span>
-            <span>预约演示</span>
-          </div>
-        </div>
-        <div class="workbench" aria-hidden="true">
-          <div class="workbench-label"><LayoutDashboard :size="17" /> 会话工作台</div>
-          <div class="workbench-content">
-            <div class="workbench-list"><i></i><i></i><i></i></div>
-            <div class="workbench-chat">
-              <span>请问可以配送到海外吗？</span>
-              <span>可以，请告诉我收货地区。</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="stage" :class="{ 'is-mobile': display === 'mobile' }">
+      <img
+        :src="photo"
+        :alt="active.alt + '（' + (display === 'mobile' ? '手机' : '桌面') + '）'"
+        :width="display === 'mobile' ? 390 : 1440"
+        :height="display === 'mobile' ? 844 : active.desktopHeight"
+      />
     </div>
 
     <div class="notes">
-      <div aria-live="polite">
-        <p><strong>{{ active.use }}</strong></p>
-        <p>{{ active.spec }}</p>
-      </div>
+      <p aria-live="polite">{{ active.use }}</p>
       <div class="example-links">
-        <a :href="'../#' + active.layoutCode">版式示例 {{ active.layoutCode }} ↗</a>
-        <a :href="active.example">官网实例 ↗</a>
+        <a :href="'../#' + active.layoutCode">版式示例 {{ active.layoutCode }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
+        <a :href="active.example">官网原页 <ArrowUpRight :size="14" aria-hidden="true" /></a>
       </div>
     </div>
   </div>
@@ -78,228 +65,45 @@ const active = computed(() => baselines.find((baseline) => baseline.id === activ
 
 <style scoped>
 .preview {
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  background: var(--surface);
 }
 
-.toolbar, .notes {
+.toolbar,
+.notes {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  align-items: center;
   flex-wrap: wrap;
-  padding: 12px 16px;
-  background: var(--surface);
+  gap: 8px 14px;
+  padding: 12px 14px;
 }
 
 .stage {
   display: grid;
-  place-items: start center;
-  padding: clamp(12px, 2vw, 24px);
+  justify-items: center;
+  padding: clamp(8px, 2vw, 16px);
   border-block: 1px solid var(--border);
   background: var(--surface-soft);
-  min-height: 390px;
 }
 
-.sample {
-  --sample-line: #dce2f2;
+.stage img {
+  display: block;
   width: 100%;
-  display: grid;
-  gap: 24px;
-  align-items: center;
-  justify-items: center;
-  padding: clamp(18px, 4vw, 34px);
-  border: 1px solid var(--sample-line);
-  border-radius: 17px;
-  background-color: #f5f6f8;
-  background-image: linear-gradient(#dce2f269 1px, transparent 1px),
-    linear-gradient(90deg, #dce2f269 1px, transparent 1px);
-  background-size: 24px 24px;
-  text-align: center;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
-.sample.legacy {
-  --sample-line: #34405a;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 348px;
-  background: radial-gradient(ellipse at 70% 100%, #233264, transparent 55%),
-    linear-gradient(#0d111a, #04050a);
-  color: #f1f5f9;
-  text-align: left;
-}
-
-.sample.is-mobile {
+.stage.is-mobile img {
   width: min(100%, 390px);
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.sample-title {
-  margin-block: 10px 8px;
-  font-size: clamp(26px, 4vw, 43px);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.sample:where(.is-mobile) .sample-title {
-  font-size: 28px;
-}
-
-.eyebrow {
-  display: inline-block;
-  padding: 2px 10px;
-  border: 1px solid #dce2f2;
-  border-radius: 999px;
-  background: #f8faff;
-  color: #1d4ed8;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.legacy .eyebrow {
-  padding-inline: 0;
-  border-color: transparent;
-  background: transparent;
-  color: #93c5fd;
-}
-
-.sample-desc {
-  color: #526075;
-  font-size: 13px;
-}
-
-.legacy .sample-desc {
-  color: #94a3b8;
-}
-
-.sample-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.sample-actions span {
-  display: grid;
-  place-items: center;
-  min-height: 54px;
-  padding: 6px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 12px;
-  background: #fff;
-  color: #374151;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.sample-actions span:first-child {
-  border-color: #1d4ed8;
-  background: #1d4ed8;
-  color: #fff;
-}
-
-.legacy .sample-actions {
-  justify-content: flex-start;
-}
-
-.legacy .sample-actions span {
-  min-height: 48px;
-  border-color: #333bfa;
-  border-radius: 999px;
-  background: #333bfa;
-  color: #fff;
-}
-
-.legacy .sample-actions span:first-child {
-  border-color: #fff;
-  background: transparent;
-}
-
-.is-mobile .sample-actions {
-  display: grid;
-  justify-content: stretch;
-}
-
-.workbench {
-  width: min(100%, 450px);
-  border: 1px solid var(--sample-line);
-  border-radius: 12px;
-  background: #fff;
-  color: #111936;
-  text-align: left;
-  box-shadow: var(--shadow-md);
-}
-
-.workbench-label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border-bottom: 1px solid #dce2f2;
-  padding: 7px 12px;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.workbench-label svg {
-  color: #1d4ed8;
-}
-
-.workbench-content {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-}
-
-.workbench-list, .workbench-chat {
-  display: grid;
-  gap: 6px;
-  padding: 10px;
-}
-
-.workbench-list {
-  align-content: center;
-  border-right: 1px solid #dce2f2;
-}
-
-.workbench-list i {
-  height: 7px;
-  border-radius: 4px;
-  background: #dce2f2;
-}
-
-.workbench-list i:first-child, .workbench-chat span:last-child {
-  background: #dbeafe;
-}
-
-.workbench-chat span {
-  justify-self: start;
-  padding: 4px 7px;
-  border-radius: 6px;
-  background: #f5f6f8;
-  font-size: 10px;
-}
-
-.workbench-chat span:last-child {
-  justify-self: end;
-}
-
-.is-mobile .workbench-content {
-  grid-template-columns: 1fr;
-}
-
-.is-mobile .workbench-list {
-  display: none;
 }
 
 .notes {
-  align-items: flex-start;
   font-size: 13px;
   color: var(--text-secondary);
-}
-
-.notes a {
-  color: var(--primary-hover);
-  font-weight: 600;
 }
 
 .example-links {
@@ -308,9 +112,16 @@ const active = computed(() => baselines.find((baseline) => baseline.id === activ
   gap: 6px 14px;
 }
 
-@media (max-width: 560px) {
-  .sample.legacy {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.notes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary-hover);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notes a:hover {
+  text-decoration: underline;
 }
 </style>
