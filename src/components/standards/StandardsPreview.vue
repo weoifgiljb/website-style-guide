@@ -9,14 +9,16 @@ const baselines = [
     label: 'Website 浅色',
     use: '新版首页、新建功能页与解决方案页、公共组件默认态',
     spec: '白底搭配 #F5F6F8 分组，标题 #111936，行动色 #1D4ED8，圆角 12–28px。',
-    example: 'https://www.salesmartly.com/'
+    example: 'https://www.salesmartly.com/',
+    layoutCode: 'S-07'
   },
   {
     id: 'legacy',
     label: 'Legacy 深色',
     use: '历史功能详情页，以及沿用旧样式的机会卡和评价流',
     spec: '首屏 #0D111A → #04050A，使用胶囊 CTA 与最大 48px 圆角的交替图文卡片。',
-    example: 'https://www.salesmartly.com/features/omni-channel-chat/'
+    example: 'https://www.salesmartly.com/features/omni-channel-chat/',
+    layoutCode: 'S-01'
   }
 ]
 
@@ -66,7 +68,10 @@ const active = computed(() => baselines.find((baseline) => baseline.id === activ
         <p><strong>{{ active.use }}</strong></p>
         <p>{{ active.spec }}</p>
       </div>
-      <a :href="active.example">查看官网示例 ↗</a>
+      <div class="example-links">
+        <a :href="'../#' + active.layoutCode">版式示例 {{ active.layoutCode }} ↗</a>
+        <a :href="active.example">官网实例 ↗</a>
+      </div>
     </div>
   </div>
 </template>
@@ -295,6 +300,12 @@ const active = computed(() => baselines.find((baseline) => baseline.id === activ
 .notes a {
   color: var(--primary-hover);
   font-weight: 600;
+}
+
+.example-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
 }
 
 @media (max-width: 560px) {

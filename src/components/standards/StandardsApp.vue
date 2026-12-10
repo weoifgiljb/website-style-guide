@@ -1,24 +1,23 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Component, Layers, Palette, Smartphone } from 'lucide-vue-next'
+import { ArrowUpRight, Component, Layers, Palette, Smartphone } from 'lucide-vue-next'
 import GuideIntro from '../shell/GuideIntro.vue'
 import GuideNav from '../shell/GuideNav.vue'
-import StandardsCatalog from './StandardsCatalog.vue'
+import StandardsComponentRules from './StandardsComponentRules.vue'
 import StandardsFoundations from './StandardsFoundations.vue'
 import StandardsPreview from './StandardsPreview.vue'
 
 const sections = [
   { id: 'baselines', label: '视觉基线', icon: Layers },
   { id: 'foundations', label: '基础样式', icon: Palette },
-  { id: 'components', label: '组件选型', icon: Component },
-  { id: 'mobile', label: '移动端验收', icon: Smartphone }
+  { id: 'components', label: '组件规范', icon: Component },
+  { id: 'mobile', label: '移动端', icon: Smartphone }
 ]
 
-const mobileChecks = [
-  { title: '先读文案', description: 'Hero、FeatureCard 和 Journey 左右分栏收成纵向单列，标题和说明排在产品图前。' },
-  { title: '完整显示按钮文案', description: 'CtaGroup 可全宽堆叠或折行，保留至少 54px 的高度，并允许长文案撑高。' },
-  { title: '收拢导航', description: '桌面菜单在 md 断点以下收进汉堡菜单抽屉，语言切换放在抽屉顶部。' },
-  { title: '控制动态效果', description: '自动滚动的品牌墙提供暂停与继续控制。TextLink 和品牌墙尊重系统的减少动态效果设置。' }
+const mobileExamples = [
+  { title: '多栏堆叠', code: 'P-04' },
+  { title: '滚动降级', code: 'P-05' },
+  { title: '悬浮遮挡', code: 'P-06' }
 ]
 
 const sidebar = ref(null)
@@ -65,7 +64,7 @@ onUnmounted(() => {
     <GuideNav page="standards" />
     <GuideIntro
       title="官网视觉规范"
-      description="对照视觉基线、样式数值和组件示意。"
+      description="查阅视觉基线、尺寸和官网组件规则。"
     />
 
     <div class="container page">
@@ -95,17 +94,19 @@ onUnmounted(() => {
         </section>
 
         <section id="components" aria-labelledby="components-title" tabindex="-1">
-          <h2 id="components-title">组件选型</h2>
-          <StandardsCatalog />
+          <h2 id="components-title">公共组件规范</h2>
+          <StandardsComponentRules />
         </section>
 
         <section id="mobile" aria-labelledby="mobile-title" tabindex="-1">
-          <h2 id="mobile-title">移动端验收</h2>
-          <p class="mobile-intro">用 390px 视口检查内容顺序、长文案、导航和动效。</p>
-          <ul class="mobile-checks">
-            <li v-for="check in mobileChecks" :key="check.title">
-              <h3>{{ check.title }}</h3>
-              <p>{{ check.description }}</p>
+          <h2 id="mobile-title">移动端示例</h2>
+          <ul class="mobile-examples">
+            <li v-for="example in mobileExamples" :key="example.code">
+              <a :href="'../#' + example.code">
+                <span>{{ example.title }}</span>
+                <code>{{ example.code }}</code>
+                <ArrowUpRight :size="14" aria-hidden="true" />
+              </a>
             </li>
           </ul>
         </section>
@@ -193,35 +194,41 @@ h2 {
   line-height: 1.35;
 }
 
-.mobile-intro {
-  margin-bottom: 14px;
-  color: var(--text-muted);
-}
-
-.mobile-checks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.mobile-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   list-style: none;
+}
+
+.mobile-examples a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-inline: 12px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  gap: 1px;
-  overflow: hidden;
-  background: var(--border);
-}
-
-.mobile-checks li {
-  padding: 18px;
+  border-radius: var(--radius-md);
   background: var(--surface);
-}
-
-.mobile-checks h3 {
-  font-size: 16px;
-}
-
-.mobile-checks p {
-  margin-top: 4px;
-  font-size: 14px;
   color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-examples a:hover {
+  border-color: #bfdbfe;
+  background: var(--primary-soft);
+}
+
+.mobile-examples a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.mobile-examples code,
+.mobile-examples svg {
+  color: var(--primary-hover);
 }
 
 @media (max-width: 760px) {
@@ -264,8 +271,5 @@ h2 {
     scroll-margin-block-start: 51px;
   }
 
-  .mobile-checks {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

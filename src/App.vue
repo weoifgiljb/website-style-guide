@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
 import { CATEGORIES } from './data/index.js'
 import { useCatalogStore } from './composables/useCatalogStore.js'
@@ -48,6 +48,11 @@ function resetFilters() {
   searchQuery.value = ''
   setCategory('all')
 }
+
+onMounted(() => {
+  const linkedCard = document.getElementById(window.location.hash.slice(1))
+  linkedCard?.scrollIntoView()
+})
 </script>
 
 <template>

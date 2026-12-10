@@ -27,7 +27,7 @@ function setLocalViewport(vp) {
 </script>
 
 <template>
-  <article class="card" :class="{ selected }">
+  <article :id="item.code" class="card" :class="{ selected }" tabindex="-1">
     <div class="card-head">
       <div class="card-meta-main">
         <div class="card-title-row">
@@ -140,12 +140,29 @@ function setLocalViewport(vp) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  scroll-margin-block-start: 52px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
+}
+
+.card:target {
+  border-color: var(--primary);
+}
+
+@media (max-width: 1080px) {
+  .card {
+    scroll-margin-block-start: 100px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    scroll-margin-block-start: 140px;
+  }
 }
 
 .card.selected {
